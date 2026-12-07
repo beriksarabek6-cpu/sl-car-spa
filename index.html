@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SL CAR SPA — Актобе | Автомойка, Детейлинг, Шиномонтаж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05080f;
+      --card: rgba(13, 21, 38, 0.85);
+      --card-solid: #0d1526;
+      --border: rgba(0, 168, 255, 0.25);
+      --blue: #00a8ff;
+      --blue-glow: rgba(0, 168, 255, 0.45);
+      --gold: #f5b942;
+      --gold-glow: rgba(245, 185, 66, 0.35);
+      --silver: #e2e8f0;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #0d1f3d 0%, var(--bg) 55%);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding-bottom: 100px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 500px; margin: 0 auto; padding: 16px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px;
+    }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399; font-size: 12px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-btn, .admin-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: #fff; padding: 6px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Hero Logo */
+    .hero { text-align: center; padding: 10px 0 20px; }
+    .logo-ring {
+      width: 138px; height: 138px; margin: 0 auto 14px; border-radius: 50%;
+      background: radial-gradient(circle, #0a1428 60%, #03060c 100%);
+      border: 2.5px solid var(--blue);
+      box-shadow: 0 0 25px var(--blue-glow), inset 0 0 18px var(--blue-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .logo-sl {
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic;
+      font-size: 42px; line-height: 1; letter-spacing: -1px;
+    }
+    .logo-sl span:first-child {
+      background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo-sl span:last-child {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo-sub {
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-style: italic;
+      font-size: 13px; letter-spacing: 1px; color: #e2e8f0; margin-top: 2px;
+    }
+    .logo-tag { font-size: 7px; letter-spacing: 1.5px; color: var(--blue); margin-top: 4px; text-transform: uppercase; }
+
+    .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .hero p { color: var(--muted); font-size: 13px; }
+    .info-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px;
+    }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 10px; font-size: 12px; color: var(--silver);
+      text-decoration: none;
+    }
+
+    /* Promo Banner */
+    .promo-card {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.18) 0%, rgba(13, 21, 38, 0.95) 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .promo-icon { font-size: 28px; }
+    .promo-title { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--gold); font-size: 14px; text-transform: uppercase; }
+    .promo-desc { font-size: 12px; color: #e2e8f0; margin-top: 2px; }
+
+    /* Section Headings */
+    .sec-title {
+      font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800;
+      margin: 22px 0 12px; display: flex; align-items: center; justify-content: space-between;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .sec-title span.accent { color: var(--blue); }
+
+    /* Main Tabs: Мойка vs Шиномонтаж */
+    .main-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #09101f; padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .main-tab-btn {
+      padding: 11px; border-radius: 10px; border: none;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px;
+      background: transparent; color: var(--muted); cursor: pointer; transition: 0.2s;
+    }
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #00a8ff);
+      color: #fff; box-shadow: 0 4px 15px var(--blue-glow);
+    }
+
+    /* Car Type Selector */
+    .car-types {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+    }
+    .car-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--silver); padding: 9px 4px; border-radius: 10px;
+      font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.2s;
+    }
+    .car-btn.active {
+      background: rgba(0, 168, 255, 0.2); border-color: var(--blue);
+      color: #fff; box-shadow: 0 0 12px var(--blue-glow);
+    }
+
+    /* Service Cards */
+    .service-list { display: flex; flex-direction: column; gap: 8px; }
+    .srv-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: 0.2s;
+    }
+    .srv-item.selected {
+      border-color: var(--blue);
+      background: linear-gradient(90deg, rgba(0, 168, 255, 0.18), rgba(13, 21, 38, 0.95));
+    }
+    .srv-item.highlight {
+      border-color: rgba(245, 185, 66, 0.5);
+    }
+    .srv-info { padding-right: 10px; }
+    .srv-name { font-weight: 700; font-size: 14px; color: #fff; }
+    .srv-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .srv-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .srv-price { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; color: var(--blue); }
+    .srv-item.highlight .srv-price { color: var(--gold); }
+    .check-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: transparent;
+    }
+    .srv-item.selected .check-circle {
+      border-color: var(--blue); background: var(--blue); color: #fff;
+    }
+
+    /* Booking Section */
+    .card-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-top: 12px;
+    }
+    .days-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .day-btn {
+      background: #09101f; border: 1px solid var(--border); color: var(--silver);
+      padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .day-btn.active { border-color: var(--blue); background: rgba(0, 168, 255, 0.2); color: #fff; }
+
+    .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .slot-btn {
+      background: #09101f; border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #fff; padding: 9px 4px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .slot-btn.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 12px var(--blue-glow); }
+    .slot-btn.busy {
+      border-color: rgba(239, 68, 68, 0.3); color: #64748b;
+      background: rgba(239, 68, 68, 0.08); text-decoration: line-through; cursor: not-allowed;
+    }
+
+    .input-field {
+      width: 100%; background: #09101f; border: 1px solid var(--border);
+      color: #fff; padding: 11px 12px; border-radius: 10px;
+      font-size: 14px; margin-top: 10px; outline: none;
+    }
+    .input-field:focus { border-color: var(--blue); }
+
+    /* Loyalty Card */
+    .stamps-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; }
+    .stamp {
+      aspect-ratio: 1; border-radius: 12px; border: 1.5px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; background: #09101f;
+    }
+    .stamp.done {
+      border-style: solid; border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.2); color: var(--gold);
+    }
+
+    /* About & Features */
+    .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .feat-box {
+      background: #09101f; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; font-size: 12px;
+    }
+    .feat-box strong { display: block; color: var(--blue); margin-bottom: 2px; font-size: 13px; }
+
+    /* Reviews */
+    .review-card {
+      background: #09101f; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .rev-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+    .rev-stars { color: var(--gold); }
+    .rev-text { font-size: 13px; color: var(--silver); margin-top: 6px; }
+    .rev-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
+
+    .btn-primary {
+      width: 100%; background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; border: none; padding: 14px; border-radius: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
+      cursor: pointer; margin-top: 12px; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .btn-blue {
+      background: linear-gradient(135deg, #0284c7, #00a8ff);
+      box-shadow: 0 4px 16px var(--blue-glow);
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(5, 8, 15, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 12px 16px;
+      z-index: 100;
+    }
+    .sticky-inner {
+      max-width: 500px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .total-label { font-size: 11px; color: var(--muted); }
+    .total-sum { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 900; color: #fff; }
+    .sticky-btn {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff; border: none; padding: 12px 18px; border-radius: 12px;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    /* FAQ */
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    summary { font-weight: 700; cursor: pointer; color: #fff; }
+    details p { color: var(--muted); margin-top: 8px; font-size: 12px; }
+
+    .hidden { display: none; }
+    .admin-banner {
+      background: rgba(239, 68, 68, 0.2); border: 1px solid var(--red);
+      color: #fca5a5; padding: 10px; border-radius: 10px; font-size: 12px;
+      margin-bottom: 12px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="badge-live"><span class="dot"></span> <span data-ru="Работаем 09:00 – 02:00" data-kz="Жұмыс уақыты 09:00 – 02:00">Работаем 09:00 – 02:00</span></div>
+    <div class="top-actions">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">KZ / RU</button>
+      <button class="admin-btn" onclick="toggleAdmin()" title="Управление слотами">⚙️</button>
+    </div>
+  </div>
+
+  <div id="adminBanner" class="admin-banner hidden">
+    Режим администратора: нажимайте на время ниже, чтобы отметить «Свободно» или «Занято».
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo-ring">
+      <div class="logo-sl"><span>S</span><span>L</span></div>
+      <div class="logo-sub">CAR SPA</div>
+      <div class="logo-tag">Wash • Detailing • Tire</div>
+    </div>
+    <h1>SL CAR SPA • АКТОБЕ</h1>
+    <p data-ru="Автомойка • Химчистка • Антикор • Шиномонтаж" data-kz="Автожуу • Химчистка • Антикор • Шиномонтаж">Автомойка • Химчистка • Антикор • Шиномонтаж</p>
+    <div class="info-pills">
+      <a class="pill" href="https://2gis.kz/aktobe/search/Матросова%208" target="_blank">📍 ул. Матросова, 8</a>
+      <a class="pill" href="https://instagram.com/slcarspa_akx" target="_blank">📸 @slcarspa_akx</a>
+      <a class="pill" href="tel:+77052794862">📞 8 705 279 48 62</a>
+    </div>
+  </div>
+
+  <!-- Promo -->
+  <div class="promo-card">
+    <div class="promo-icon">🎁</div>
+    <div>
+      <div class="promo-title" data-ru="Полировка + Чернитель в подарок!" data-kz="Жылтырату + Қарайтқыш сыйлыққа!">Полировка + Чернитель в подарок!</div>
+      <div class="promo-desc" data-ru="При заказе мойки автомобиля • Запись заранее без очереди (ожидание 5–10 мин)" data-kz="Көлік жууға тапсырыс бергенде • Кезексіз алдын ала жазылу">При заказе мойки автомобиля • Запись заранее без очереди (ожидание 5–10 мин)</div>
+    </div>
+  </div>
+
+  <!-- Services & Calculator -->
+  <div class="sec-title">
+    <span data-ru="1. Выберите услуги" data-kz="1. Қызметтерді таңдаңыз">1. Выберите услуги</span>
+    <span class="accent" id="selectedCount">0 выбр.</span>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab-btn active" id="tabWash" onclick="switchCategory('wash')" data-ru="🚿 Мойка / Детейлинг" data-kz="🚿 Мойка / Детейлинг">🚿 Мойка / Детейлинг</button>
+    <button class="main-tab-btn" id="tabTire" onclick="switchCategory('tire')" data-ru="🛞 Шиномонтаж" data-kz="🛞 Шиномонтаж">🛞 Шиномонтаж</button>
+  </div>
+
+  <!-- Wash Category -->
+  <div id="washSection">
+    <div class="car-types">
+      <button class="car-btn active" onclick="setCarType(0, this)" data-ru="Легковое" data-kz="Жеңіл">Легковое</button>
+      <button class="car-btn" onclick="setCarType(1, this)" data-ru="Кроссовер" data-kz="Кроссовер">Кроссовер</button>
+      <button class="car-btn" onclick="setCarType(2, this)" data-ru="Джип" data-kz="Джип">Джип</button>
+      <button class="car-btn" onclick="setCarType(3, this)" data-ru="Минивэн" data-kz="Минивэн">Минивэн</button>
+    </div>
+    <div class="service-list" id="washList"></div>
+  </div>
+
+  <!-- Tire Category -->
+  <div id="tireSection" class="hidden">
+    <div class="card-box" style="margin-top:0; margin-bottom:10px; padding:12px;">
+      <div style="font-size:12px; color:var(--silver);">
+        ✅ Монтаж и демонтаж шин &nbsp;•&nbsp; ✅ Балансировка<br>
+        ✅ Ремонт шин &nbsp;•&nbsp; ✅ Подкачка колес
+      </div>
+    </div>
+    <div class="service-list" id="tireList"></div>
+  </div>
+
+  <!-- Booking Time Slots -->
+  <div class="sec-title">
+    <span data-ru="2. Дата и время записи" data-kz="2. Күні мен уақыты">2. Дата и время записи</span>
+    <span class="accent" style="font-size:11px;" data-ru="Без очереди" data-kz="Кезексіз">Без очереди</span>
+  </div>
+  <div class="card-box">
+    <div class="days-row" id="daysRow"></div>
+    <div class="slots-grid" id="slotsGrid"></div>
+    <input type="text" id="clientName" class="input-field" placeholder="Ваше имя (например: Арман)" />
+    <input type="text" id="clientCar" class="input-field" placeholder="Марка и госномер авто (необязательно)" />
+  </div>
+
+  <!-- Loyalty Card -->
+  <div class="sec-title">
+    <span data-ru="Карта лояльности" data-kz="Бонустық карта">Карта лояльности</span>
+    <span class="accent" style="color:var(--gold);">6-я мойка FREE</span>
+  </div>
+  <div class="card-box">
+    <div style="font-size:12px; color:var(--silver);" data-ru="Отмечайте каждое посещение — 6-я мойка кузова бесплатно!" data-kz="Әр келгеніңізді белгілеңіз — 6-шы жуу тегін!">Отмечайте каждое посещение — 6-я мойка кузова бесплатно!</div>
+    <div class="stamps-grid" id="stampsGrid"></div>
+  </div>
+
+  <!-- About Us -->
+  <div class="sec-title"><span data-ru="О студии SL CAR SPA" data-kz="SL CAR SPA туралы">О студии SL CAR SPA</span></div>
+  <div class="card-box">
+    <p style="font-size:13px; color:var(--silver);" data-ru="Профессиональный уход за вашим автомобилем в Актобе. Работаем до 02:00 ночи, чтобы вы могли заехать после работы без пробок и очередей." data-kz="Ақтөбеде автокөлігіңізге кәсіби күтім. Түнгі 02:00-ге дейін кезексіз қызмет көрсетеміз.">
+      Профессиональный уход за вашим автомобилем в Актобе. Работаем до 02:00 ночи, чтобы вы могли заехать после работы без пробок и очередей.
+    </p>
+    <div class="features-grid">
+      <div class="feat-box"><strong>⚡ Скорость</strong>Ожидание по записи всего 5–10 минут</div>
+      <div class="feat-box"><strong>🛡️ Качество</strong>Безопасная автохимия и гарантия</div>
+      <div class="feat-box"><strong>🌙 Ночной график</strong>Открыты с 09:00 до 02:00 ночи</div>
+      <div class="feat-box"><strong>🔧 Всё в 1 месте</strong>Мойка, химчистка, антикор и шиномонтаж</div>
+    </div>
+  </div>
+
+  <!-- Reviews with Photo Upload -->
+  <div class="sec-title"><span data-ru="Отзывы клиентов" data-kz="Клиенттердің пікірлері">Отзывы клиентов</span></div>
+  <div class="card-box">
+    <input type="text" id="revName" class="input-field" style="margin-top:0;" placeholder="Ваше имя и авто (напр. Нурлан, Camry 70)" />
+    <textarea id="revText" class="input-field" rows="2" placeholder="Напишите ваш отзыв..."></textarea>
+    <label style="display:block; margin-top:10px; font-size:12px; color:var(--blue); cursor:pointer;">
+      📷 Прикрепить фото авто:
+      <input type="file" id="revPhoto" accept="image/*" style="margin-top:6px; font-size:12px; color:var(--muted);" />
+    </label>
+    <button class="btn-primary btn-blue" onclick="addReview()">Опубликовать отзыв</button>
+    <div id="reviewsList"></div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="sec-title"><span data-ru="Частые вопросы" data-kz="Жиі қойылатын сұрақтар">Частые вопросы</span></div>
+  <details>
+    <summary>Сколько времени занимает комплексная мойка?</summary>
+    <p>В среднем 35–50 минут в зависимости от класса автомобиля. По предварительной записи вы заезжаете в бокс без ожидания.</p>
+  </details>
+  <details>
+    <summary>Что входит в акцию «Подарок при заказе мойки»?</summary>
+    <p>При заказе мойки автомобиля вы бесплатно получаете полировку пластика салона и чернение резины.</p>
+  </details>
+  <details>
+    <summary>Есть ли доплата за сильное загрязнение?</summary>
+    <p>При сильном загрязнении кузова или салона (глина, шерсть, битум) администратор может согласовать доплату от 1 000 ₸ перед началом работы.</p>
+  </details>
+</div>
+
+<!-- Sticky Bottom Booking Bar -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div>
+      <div class="total-label" id="summaryText">Выберите услуги и время</div>
+      <div class="total-sum" id="totalPrice">0 ₸</div>
+    </div>
+    <button class="sticky-btn" onclick="sendWhatsApp()">📲 Записаться в WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  const PHONE = "77052794862";
+  let lang = "ru";
+  let carType = 0; // 0: Легковое, 1: Кроссовер, 2: Джип, 3: Минивэн
+  let selectedServices = new Set();
+  let selectedDay = 0;
+  let selectedSlot = null;
+  let adminMode = false;
+
+  const washServices = [
+    { id: "w_complex", name: "Комплексная мойка (Кузов + Салон)", sub: "Полировка + чернитель в подарок!", prices: [5500, 7000, 8000, 9000], highlight: true },
+    { id: "w_body", name: "Мойка кузова", sub: "Бесконтактная пена и сушка", prices: [3000, 4000, 4500, 5000] },
+    { id: "w_salon", name: "Уборка салона", sub: "Пылесос, влажная уборка, стекла", prices: [2500, 3000, 3500, 4000] },
+    { id: "w_chem", name: "Химчистка салона", sub: "Глубокая чистка + устранение запахов", prices: [25000, 25000, 25000, 25000], from: true, highlight: true },
+    { id: "w_engine", name: "Мойка двигателя", sub: "Бережная очистка подкапотного пространства", prices: [10000, 10000, 10000, 10000], from: true },
+    { id: "w_trunk", name: "Уборка багажника", sub: "Очистка и пылесос багажного отсека", prices: [1000, 1000, 1000, 1500], from: true },
+    { id: "w_rinse", name: "Обливка + пена", sub: "Быстрое освежение кузова", prices: [1500, 2000, 2500, 2500] },
+    { id: "w_bugs", name: "Удаление мошкары", sub: "Спецсостав для бампера и капота", prices: [1000, 1000, 1000, 1500], from: true },
+    { id: "w_bitum", name: "Удаление битума", sub: "Безопасное снятие гудрона", prices: [1500, 1500, 2000, 2000], from: true },
+    { id: "w_leather", name: "Кондиционер кожи", sub: "Защита и мягкость кожаных сидений", prices: [1500, 2000, 2500, 3000] },
+    { id: "w_tire", name: "Чернитель резины", sub: "Глубокий черный блеск шин", prices: [700, 700, 1000, 1000] },
+    { id: "w_mats", name: "Мойка ковриков", sub: "Комплект 4-5 шт.", prices: [500, 600, 700, 800] },
+    { id: "w_fog", name: "Сухой туман", sub: "Ароматизация и удаление запахов", prices: [2000, 2000, 2000, 2000] },
+    { id: "w_polish", name: "Полировка салона", sub: "Уход за пластиком и торпедо", prices: [1500, 1500, 2000, 2500] }
+  ];
+
+  const tireServices = [
+    { id: "t_exp", name: "Шиномонтаж: Экспресс", sub: "Быстрое обслуживание / сезон", price: 25000, from: false, highlight: true },
+    { id: "t_noraz", name: "Шиномонтаж: Без разбора", sub: "Комплекс работ без разбортовки", price: 35000, from: false },
+    { id: "t_raz", name: "Шиномонтаж: С разбором", sub: "Полный монтаж/демонтаж и балансировка", price: 45000, from: true, highlight: true }
+  ];
+
+  const timeSlots = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00", "20:30", "22:00", "23:30", "01:00"];
+  let busySlots = JSON.parse(localStorage.getItem("sl_busy_slots") || '{"0_13:00":true,"0_19:00":true}');
+
+  function switchCategory(cat) {
+    document.getElementById("tabWash").classList.toggle("active", cat === "wash");
+    document.getElementById("tabTire").classList.toggle("active", cat === "tire");
+    document.getElementById("washSection").classList.toggle("hidden", cat !== "wash");
+    document.getElementById("tireSection").classList.toggle("hidden", cat !== "tire");
+  }
+
+  function setCarType(idx, btn) {
+    carType = idx;
+    document.querySelectorAll(".car-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderServices();
+    updateTotal();
+  }
+
+  function toggleService(id) {
+    if (selectedServices.has(id)) selectedServices.delete(id);
+    else selectedServices.add(id);
+    renderServices();
+    updateTotal();
+  }
+
+  function renderServices() {
+    const wList = document.getElementById("washList");
+    wList.innerHTML = washServices.map(s => {
+      const sel = selectedServices.has(s.id);
+      const p = s.prices[carType];
+      return `
+        <div class="srv-item ${sel ? 'selected' : ''} ${s.highlight ? 'highlight' : ''}" onclick="toggleService('${s.id}')">
+          <div class="srv-info">
+            <div class="srv-name">${s.name}</div>
+            <div class="srv-sub">${s.sub}</div>
+          </div>
+          <div class="srv-right">
+            <div class="srv-price">${s.from ? 'от ' : ''}${p.toLocaleString()} ₸</div>
+            <div class="check-circle">✓</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const tList = document.getElementById("tireList");
+    tList.innerHTML = tireServices.map(s => {
+      const sel = selectedServices.has(s.id);
+      return `
+        <div class="srv-item ${sel ? 'selected' : ''} ${s.highlight ? 'highlight' : ''}" onclick="toggleService('${s.id}')">
+          <div class="srv-info">
+            <div class="srv-name">${s.name}</div>
+            <div class="srv-sub">${s.sub}</div>
+          </div>
+          <div class="srv-right">
+            <div class="srv-price">${s.from ? 'от ' : ''}${s.price.toLocaleString()} ₸</div>
+            <div class="check-circle">✓</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderDays() {
+    const labels = ["Сегодня", "Завтра", "Послезавтра"];
+    const row = document.getElementById("daysRow");
+    row.innerHTML = labels.map((l, i) => {
+      const d = new Date(); d.setDate(d.getDate() + i);
+      const dateStr = d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+      return `<button class="day-btn ${selectedDay === i ? 'active' : ''}" onclick="selectDay(${i})">${l}<br><small>${dateStr}</small></button>`;
+    }).join("");
+  }
+
+  function selectDay(i) {
+    selectedDay = i;
+    selectedSlot = null;
+    renderDays();
+    renderSlots();
+    updateTotal();
+  }
+
+  function renderSlots() {
+    const grid = document.getElementById("slotsGrid");
+    grid.innerHTML = timeSlots.map(t => {
+      const key = `${selectedDay}_${t}`;
+      const isBusy = !!busySlots[key];
+      const isAct = selectedSlot === t;
+      return `<button class="slot-btn ${isBusy ? 'busy' : ''} ${isAct ? 'active' : ''}" onclick="clickSlot('${t}')">${t}</button>`;
+    }).join("");
+  }
+
+  function clickSlot(t) {
+    const key = `${selectedDay}_${t}`;
+    if (adminMode) {
+      busySlots[key] = !busySlots[key];
+      localStorage.setItem("sl_busy_slots", JSON.stringify(busySlots));
+      renderSlots();
+      return;
+    }
+    if (busySlots[key]) return;
+    selectedSlot = t;
+    renderSlots();
+    updateTotal();
+  }
+
+  function toggleAdmin() {
+    adminMode = !adminMode;
+    document.getElementById("adminBanner").classList.toggle("hidden", !adminMode);
+  }
+
+  function updateTotal() {
+    let sum = 0;
+    let hasFrom = false;
+    washServices.forEach(s => {
+      if (selectedServices.has(s.id)) {
+        sum += s.prices[carType];
+        if (s.from) hasFrom = true;
+      }
+    });
+    tireServices.forEach(s => {
+      if (selectedServices.has(s.id)) {
+        sum += s.price;
+        if (s.from) hasFrom = true;
+      }
+    });
+    document.getElementById("selectedCount").textContent = `${selectedServices.size} выбр.`;
+    document.getElementById("totalPrice").textContent = `${hasFrom && sum > 0 ? 'от ' : ''}${sum.toLocaleString()} ₸`;
+    const dayNames = ["Сегодня", "Завтра", "Послезавтра"];
+    document.getElementById("summaryText").textContent = selectedSlot
+      ? `${dayNames[selectedDay]} в ${selectedSlot}`
+      : "Выберите услуги и время";
+  }
+
+  function sendWhatsApp() {
+    const carNames = ["Легковое авто", "Кроссовер", "Джип", "Минивэн"];
+    const dayNames = ["Сегодня", "Завтра", "Послезавтра"];
+    const name = document.getElementById("clientName").value.trim() || "Клиент";
+    const car = document.getElementById("clientCar").value.trim();
+
+    let items = [];
+    let total = 0;
+    washServices.forEach(s => {
+      if (selectedServices.has(s.id)) {
+        const p = s.prices[carType];
+        items.push(`• ${s.name} (${s.from ? 'от ' : ''}${p} ₸)`);
+        total += p;
+      }
+    });
+    tireServices.forEach(s => {
+      if (selectedServices.has(s.id)) {
+        items.push(`• ${s.name} (${s.from ? 'от ' : ''}${s.price} ₸)`);
+        total += s.price;
+      }
+    });
+
+    if (items.length === 0) {
+      alert("Пожалуйста, выберите хотя бы одну услугу!");
+      return;
+    }
+
+    const msg = `Здравствуйте, SL CAR SPA! Хочу записаться:\n` +
+      `👤 Имя: ${name}\n` +
+      (car ? `🚘 Авто: ${car} (${carNames[carType]})\n` : `🚘 Класс: ${carNames[carType]}\n`) +
+      `📅 Время: ${dayNames[selectedDay]}${selectedSlot ? ', ' + selectedSlot : ' (уточнить)'}\n\n` +
+      `📋 Услуги:\n${items.join('\n')}\n\n` +
+      `💰 Итого: ~${total.toLocaleString()} ₸`;
+
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  // Loyalty Stamps
+  let stamps = parseInt(localStorage.getItem("sl_stamps") || "1");
+  function renderStamps() {
+    const grid = document.getElementById("stampsGrid");
+    grid.innerHTML = [1, 2, 3, 4, 5, 6].map(n => `
+      <div class="stamp ${n <= stamps ? 'done' : ''}" onclick="setStamp(${n})">
+        ${n === 6 ? '🎁' : (n <= stamps ? '★' : n)}
+      </div>
+    `).join("");
+  }
+  function setStamp(n) {
+    stamps = n;
+    localStorage.setItem("sl_stamps", stamps);
+    renderStamps();
+    if (n === 6) alert("Поздравляем! Ваша 6-я мойка кузова в SL CAR SPA — БЕСПЛАТНО!");
+  }
+
+  // Reviews
+  let reviews = JSON.parse(localStorage.getItem("sl_reviews") || JSON.stringify([
+    { name: "Азамат • Toyota Camry", text: "Отличная мойка, заехал по записи без очереди в 23:00. Полировку и чернитель сделали в подарок!", img: "" },
+    { name: "Ерлан • Hyundai Tucson", text: "Делал химчистку и переобувку на шиномонтаже — всё быстро и аккуратно.", img: "" }
+  ]));
+
+  function renderReviews() {
+    document.getElementById("reviewsList").innerHTML = reviews.map(r => `
+      <div class="review-card">
+        <div class="rev-head"><span>${r.name}</span><span class="rev-stars">★★★★★</span></div>
+        <div class="rev-text">${r.text}</div>
+        ${r.img ? `<img src="${r.img}" class="rev-img" />` : ''}
+      </div>
+    `).join("");
+  }
+
+  function addReview() {
+    const name = document.getElementById("revName").value.trim();
+    const text = document.getElementById("revText").value.trim();
+    const fileInput = document.getElementById("revPhoto");
+    if (!name || !text) { alert("Введите имя и текст отзыва"); return; }
+
+    const save = (imgData) => {
+      reviews.unshift({ name, text, img: imgData });
+      localStorage.setItem("sl_reviews", JSON.stringify(reviews));
+      document.getElementById("revName").value = "";
+      document.getElementById("revText").value = "";
+      fileInput.value = "";
+      renderReviews();
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => save(e.target.result);
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      save("");
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === "ru" ? "kz" : "ru";
+    document.querySelectorAll("[data-ru]").forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+  }
+
+  renderServices();
+  renderDays();
+  renderSlots();
+  renderStamps();
+  renderReviews();
+</script>
+</body>
+</html>
